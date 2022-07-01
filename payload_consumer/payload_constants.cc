@@ -22,7 +22,16 @@ const uint64_t kChromeOSMajorPayloadVersion = 1;
 const uint64_t kBrilloMajorPayloadVersion = 2;
 
 const uint32_t kMinSupportedMinorPayloadVersion = 1;
-const uint32_t kMaxSupportedMinorPayloadVersion = 6;
+
+//+ FP4S-245. liquan.zhou.t2m. 20220701.
+/*
+ * update_engine max minor version is 6 in android R, but minor version 7 in android S.
+ * There is no error in using AB OTA upgrade in Android, but it fails in recovery mode.
+ * Because Recovery image is built from target product, use android R's update_engine.
+ * So I change kMaxSupportedMinorPayloadVersion to 7 to fix Recovery update bug.
+ */
+const uint32_t kMaxSupportedMinorPayloadVersion = 7;
+//- FP4S-245. liquan.zhou.t2m. 20220701.
 
 const uint32_t kFullPayloadMinorVersion = 0;
 const uint32_t kInPlaceMinorPayloadVersion = 1;
