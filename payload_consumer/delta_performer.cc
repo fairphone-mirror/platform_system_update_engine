@@ -1768,6 +1768,12 @@ ErrorCode DeltaPerformer::ValidateManifest() {
     }
   }
 
+/*
+ * delta ota failed. we build qssi then build target, the timestamp in recovery alway 
+ * newer than delta ota package. So remove this check.
+ * liquan.zhou.t2m, 20220707
+ */
+/*
   if (manifest_.max_timestamp() < hardware_->GetBuildTimestamp()) {
     LOG(ERROR) << "The current OS build timestamp ("
                << hardware_->GetBuildTimestamp()
@@ -1779,6 +1785,7 @@ ErrorCode DeltaPerformer::ValidateManifest() {
     LOG(INFO) << "The current OS build allows downgrade, continuing to apply"
                  " the payload with an older timestamp.";
   }
+*/
 
   if (major_payload_version_ == kChromeOSMajorPayloadVersion) {
     if (manifest_.has_dynamic_partition_metadata()) {
