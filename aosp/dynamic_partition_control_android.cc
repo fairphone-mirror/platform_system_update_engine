@@ -1134,8 +1134,7 @@ DynamicPartitionControlAndroid::GetPartitionDevice(
   const base::FilePath device_dir(device_dir_str);
   // When VABC is enabled, we can't get device path for dynamic partitions in
   // target slot.
-  const auto& partition_name_suffix =
-      partition_name + SlotSuffixForSlotNumber(slot);
+  const auto& partition_name_suffix = partition_name + (partition_name == "splash" ? "" : SlotSuffixForSlotNumber(slot));
   if (UpdateUsesSnapshotCompression() && slot != current_slot &&
       IsDynamicPartition(partition_name, slot)) {
     return {
